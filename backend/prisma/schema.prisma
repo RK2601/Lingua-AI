@@ -1,0 +1,617 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                     String   @id @default(uuid()) @db.Uuid
+  email                  String   @unique
+  passwordHash           String
+  fullName               String
+  avatarUrl              String?
+  isVerified             Boolean  @default(false)
+  isActive               Boolean  @default(true)
+  emailVerifiedAt        DateTime?
+  subscriptionType       String   @default("free")
+  subscriptionStatus     String   @default("inactive")
+  subscriptionExpiresAt  DateTime?
+  trialEndsAt            DateTime?
+  stripeCustomerId       String?
+  stripeSubscriptionId   String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  lastLoginAt            DateTime?
+
+  profile                UserProfile?
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens    PasswordResetToken[]
+  testAttempts           TestAttempt[]
+  testResults            TestResult[]
+  questionsCreated       Question[]        @relation("UserCreatedQuestions")
+  studyPlans             StudyPlan[]
+  studyTasks             StudyTask[]
+  studySessions          StudySession[]
+  userCourseProgress     UserCourseProgress[]
+  userVocabulary         UserVocabulary[]
+  subscriptions          Subscription[]
+  payments               Payment[]
+  communityPosts         CommunityPost[]
+  postComments           PostComment[]
+  studyGroupsCreated     StudyGroup[]        @relation("StudyGroupCreator")
+  studyGroupMemberships  StudyGroupMember[]
+  notifications          Notification[]
+  reminders              Reminder[]
+  activityLogs           ActivityLog[]
+  adminUser              AdminUser?
+  supportTickets         SupportTicket[]     @relation("TicketOwner")
+  ticketMessages         TicketMessage[]
+}
+
+model UserProfile {
+  id                 String   @id @default(uuid()) @db.Uuid
+  userId             String   @unique @db.Uuid
+  testType           String?
+  targetScore        Int?
+  testDate           DateTime?
+  currentLevel       String?
+  studyHoursPerWeek  Int?
+  timezone           String   @default("UTC")
+  language           String   @default("en")
+  notificationEmail  Boolean  @default(true)
+  notificationPush   Boolean  @default(false)
+  totalStudyHours    Int      @default(0)
+  studyStreakDays    Int      @default(0)
+  lastStudyDate      DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user               User     @relation(fields: [userId], references: [id])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  token     String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  token     String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  ipAddress String?  @db.Inet
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Question {
+  id            String   @id @default(uuid()) @db.Uuid
+  testType      String
+  section       String
+  questionType  String
+  difficulty    String   @default("medium")
+  content       Json
+  correctAnswer Json?
+  answerRubric  Json?
+  explanation   String?
+  audioUrl      String?
+  imageUrl      String?
+  videoUrl      String?
+  tags          String[]
+  estimatedTime Int?
+  isActive      Boolean  @default(true)
+  usageCount    Int      @default(0)
+  createdById   String?  @db.Uuid
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  createdBy     User?    @relation("UserCreatedQuestions", fields: [createdById], references: [id])
+  testResponses TestResponse[]
+}
+
+model MockExam {
+  id                 String   @id @default(uuid()) @db.Uuid
+  title              String
+  description        String?
+  testType           String
+  listeningQuestions String[] @db.Uuid
+  readingQuestions   String[] @db.Uuid
+  writingQuestions   String[] @db.Uuid
+  speakingQuestions  String[] @db.Uuid
+  listeningTime      Int      @default(3000)
+  readingTime        Int      @default(3600)
+  writingTime        Int      @default(3600)
+  speakingTime       Int      @default(1200)
+  difficulty         String?
+  isActive           Boolean  @default(true)
+  usageCount         Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  testAttempts       TestAttempt[]
+}
+
+model TestAttempt {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @db.Uuid
+  testType         String
+  mockExamId       String?  @db.Uuid
+  component        String?
+  status           String   @default("in_progress")
+  startedAt        DateTime @default(now())
+  completedAt      DateTime?
+  timeTaken        Int?
+  currentSection   String?
+  currentQuestion  Int      @default(0)
+  sectionsCompleted String[]
+  ipAddress        String?  @db.Inet
+  userAgent        String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User     @relation(fields: [userId], references: [id])
+  mockExam         MockExam? @relation(fields: [mockExamId], references: [id])
+  responses        TestResponse[]
+  result           TestResult?
+}
+
+model TestResponse {
+  id            String   @id @default(uuid()) @db.Uuid
+  testAttemptId String   @db.Uuid
+  questionId    String   @db.Uuid
+  userAnswer    Json
+  isCorrect     Boolean?
+  pointsEarned  Decimal? @db.Decimal(5, 2)
+  maxPoints     Decimal? @db.Decimal(5, 2)
+  timeSpent     Int?
+  createdAt     DateTime @default(now())
+
+  testAttempt   TestAttempt @relation(fields: [testAttemptId], references: [id])
+  question      Question    @relation(fields: [questionId], references: [id])
+}
+
+model TestResult {
+  id                   String   @id @default(uuid()) @db.Uuid
+  testAttemptId         String   @unique @db.Uuid
+  userId               String   @db.Uuid
+  overallScore         Decimal? @db.Decimal(4, 2)
+  listeningScore       Decimal? @db.Decimal(4, 2)
+  readingScore         Decimal? @db.Decimal(4, 2)
+  writingScore         Decimal? @db.Decimal(4, 2)
+  speakingScore        Decimal? @db.Decimal(4, 2)
+  detailedScores       Json?
+  aiFeedback           Json?
+  strengths            String[]
+  weaknesses           String[]
+  recommendations      Json?
+  percentile           Int?
+  improvementFromLast  Decimal? @db.Decimal(4, 2)
+  createdAt            DateTime @default(now())
+
+  testAttempt           TestAttempt @relation(fields: [testAttemptId], references: [id])
+  user                  User        @relation(fields: [userId], references: [id])
+}
+
+model StudyPlan {
+  id                    String   @id @default(uuid()) @db.Uuid
+  userId                String   @db.Uuid
+  targetScore           Int?
+  testDate              DateTime?
+  hoursPerWeek          Int?
+  weeksDuration         Int?
+  planData              Json
+  isActive              Boolean  @default(true)
+  completionPercentage  Decimal  @default(0) @db.Decimal(5, 2)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user                  User     @relation(fields: [userId], references: [id])
+  tasks                 StudyTask[]
+}
+
+model StudyTask {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @db.Uuid
+  studyPlanId       String   @db.Uuid
+  title             String
+  description       String?
+  section           String?
+  taskType          String?
+  scheduledDate     DateTime?
+  estimatedDuration Int?
+  status            String   @default("pending")
+  completedAt       DateTime?
+  resourceType      String?
+  resourceId        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id])
+  studyPlan         StudyPlan @relation(fields: [studyPlanId], references: [id])
+}
+
+model StudySession {
+  id                 String   @id @default(uuid()) @db.Uuid
+  userId             String   @db.Uuid
+  section            String?
+  activityType       String?
+  startedAt          DateTime @default(now())
+  endedAt            DateTime?
+  duration           Int?
+  questionsAttempted Int      @default(0)
+  questionsCorrect   Int      @default(0)
+  createdAt          DateTime @default(now())
+
+  user               User     @relation(fields: [userId], references: [id])
+}
+
+model Course {
+  id               String   @id @default(uuid()) @db.Uuid
+  title            String
+  description      String?
+  slug             String   @unique
+  testType         String?
+  section          String?
+  difficulty       String   @default("beginner")
+  isFree           Boolean  @default(true)
+  requiredSubscription String?
+  thumbnailUrl     String?
+  introVideoUrl    String?
+  estimatedHours   Decimal? @db.Decimal(4, 1)
+  totalLessons     Int      @default(0)
+  enrollmentCount  Int      @default(0)
+  averageRating    Decimal? @db.Decimal(3, 2)
+  isPublished      Boolean  @default(false)
+  publishedAt      DateTime?
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  modules           CourseModule[]
+  progress          UserCourseProgress[]
+}
+
+model CourseModule {
+  id          String   @id @default(uuid()) @db.Uuid
+  courseId    String   @db.Uuid
+  title       String
+  description String?
+  orderNumber Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  course      Course   @relation(fields: [courseId], references: [id])
+  lessons     Lesson[]
+
+  @@unique([courseId, orderNumber])
+}
+
+model Lesson {
+  id              String   @id @default(uuid()) @db.Uuid
+  moduleId        String   @db.Uuid
+  title           String
+  content         String?
+  orderNumber     Int
+  videoUrl        String?
+  audioUrl        String?
+  attachments     Json?
+  estimatedMinutes Int?
+  lessonType      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  module          CourseModule @relation(fields: [moduleId], references: [id])
+  currentFor      UserCourseProgress[] @relation("CurrentLesson")
+
+  @@unique([moduleId, orderNumber])
+}
+
+model UserCourseProgress {
+  id                   String   @id @default(uuid()) @db.Uuid
+  userId               String   @db.Uuid
+  courseId             String   @db.Uuid
+  completedLessons     String[] @db.Uuid
+  currentLessonId      String?  @db.Uuid
+  completionPercentage Decimal  @default(0) @db.Decimal(5, 2)
+  status               String   @default("in_progress")
+  startedAt            DateTime @default(now())
+  completedAt          DateTime?
+  lastAccessedAt       DateTime?
+  certificateUrl       String?
+  certificateIssuedAt  DateTime?
+
+  user                 User     @relation(fields: [userId], references: [id])
+  course               Course   @relation(fields: [courseId], references: [id])
+  currentLesson        Lesson?  @relation("CurrentLesson", fields: [currentLessonId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+model VocabularyWord {
+  id               String   @id @default(uuid()) @db.Uuid
+  word             String
+  definition       String
+  pronunciation    String?
+  audioUrl         String?
+  partOfSpeech     String?
+  category         String?
+  celpipLevel      Int?
+  difficulty       String?
+  exampleSentences String[]
+  synonyms         String[]
+  antonyms         String[]
+  collocations     String[]
+  frequencyRank    Int?
+  timesPracticed   Int      @default(0)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  userVocabulary   UserVocabulary[]
+}
+
+model UserVocabulary {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  wordId         String   @db.Uuid
+  masteryLevel   Int      @default(0)
+  easeFactor     Decimal  @default(2.5) @db.Decimal(3, 2)
+  intervalDays   Int      @default(1)
+  nextReviewDate DateTime?
+  timesReviewed  Int      @default(0)
+  timesCorrect   Int      @default(0)
+  timesIncorrect Int      @default(0)
+  lastReviewedAt DateTime?
+  isFavorite     Boolean  @default(false)
+  isMastered     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id])
+  word           VocabularyWord @relation(fields: [wordId], references: [id])
+
+  @@unique([userId, wordId])
+}
+
+model Subscription {
+  id                   String   @id @default(uuid()) @db.Uuid
+  userId               String   @db.Uuid
+  stripeSubscriptionId String?  @unique
+  stripePriceId        String?
+  stripeProductId      String?
+  planType             String
+  planName             String?
+  amount               Decimal  @db.Decimal(10, 2)
+  currency             String   @default("USD")
+  status               String   @default("active")
+  cancelAtPeriodEnd    Boolean  @default(false)
+  cancelledAt          DateTime?
+  cancellationReason   String?
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  trialStart           DateTime?
+  trialEnd             DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user                 User     @relation(fields: [userId], references: [id])
+  payments             Payment[]
+}
+
+model Payment {
+  id                   String   @id @default(uuid()) @db.Uuid
+  userId               String   @db.Uuid
+  subscriptionId       String?  @db.Uuid
+  stripePaymentIntentId String? @unique
+  stripeInvoiceId      String?
+  amount               Decimal  @db.Decimal(10, 2)
+  currency             String   @default("USD")
+  status               String
+  failureReason        String?
+  description          String?
+  receiptUrl           String?
+  refunded             Boolean  @default(false)
+  refundAmount         Decimal? @db.Decimal(10, 2)
+  refundedAt           DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user                 User     @relation(fields: [userId], references: [id])
+  subscription         Subscription? @relation(fields: [subscriptionId], references: [id])
+}
+
+model CommunityPost {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  title         String?
+  content       String
+  postType      String   @default("discussion")
+  images        String[]
+  likesCount    Int      @default(0)
+  commentsCount Int      @default(0)
+  viewsCount    Int      @default(0)
+  isModerated   Boolean  @default(false)
+  moderatedAt   DateTime?
+  moderatedById String?  @db.Uuid
+  isFlagged     Boolean  @default(false)
+  isPublished   Boolean  @default(true)
+  isPinned      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  author        User     @relation(fields: [userId], references: [id])
+  comments      PostComment[]
+}
+
+model PostComment {
+  id             String   @id @default(uuid()) @db.Uuid
+  postId         String   @db.Uuid
+  userId         String   @db.Uuid
+  parentCommentId String? @db.Uuid
+  content        String
+  likesCount     Int      @default(0)
+  isDeleted      Boolean  @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  post           CommunityPost @relation(fields: [postId], references: [id])
+  author         User          @relation(fields: [userId], references: [id])
+  parent         PostComment?  @relation("CommentThread", fields: [parentCommentId], references: [id])
+  replies        PostComment[] @relation("CommentThread")
+}
+
+model StudyGroup {
+  id             String   @id @default(uuid()) @db.Uuid
+  name           String
+  description    String?
+  createdById    String?  @db.Uuid
+  isPrivate      Boolean  @default(false)
+  maxMembers     Int      @default(50)
+  currentMembers Int      @default(1)
+  targetTestType String?
+  targetTestDate DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  creator        User?    @relation("StudyGroupCreator", fields: [createdById], references: [id])
+  members        StudyGroupMember[]
+}
+
+model StudyGroupMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  groupId   String   @db.Uuid
+  userId    String   @db.Uuid
+  role      String   @default("member")
+  joinedAt  DateTime @default(now())
+
+  group     StudyGroup @relation(fields: [groupId], references: [id])
+  user      User       @relation(fields: [userId], references: [id])
+
+  @@unique([groupId, userId])
+}
+
+model Notification {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  type          String
+  title         String
+  message       String
+  actionUrl     String?
+  actionText    String?
+  isRead        Boolean  @default(false)
+  readAt        DateTime?
+  sentViaEmail  Boolean  @default(false)
+  sentViaPush   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  user          User     @relation(fields: [userId], references: [id])
+}
+
+model Reminder {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  reminderType  String?
+  message       String?
+  scheduledTime String?
+  scheduledDays String[]
+  nextReminderAt DateTime?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id])
+}
+
+model ActivityLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  action       String
+  resourceType String?
+  resourceId   String?
+  details      Json?
+  ipAddress    String?  @db.Inet
+  userAgent    String?
+  deviceType   String?
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model FeatureUsage {
+  id          String   @id @default(uuid()) @db.Uuid
+  featureName String
+  usageCount  Int      @default(1)
+  uniqueUsers Int      @default(1)
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@unique([featureName, date])
+}
+
+model AdminUser {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @unique @db.Uuid
+  role        String
+  permissions Json?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id])
+  assignedTickets SupportTicket[] @relation("TicketAssignee")
+  resolvedTickets SupportTicket[] @relation("TicketResolver")
+}
+
+model SupportTicket {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  subject        String
+  message        String
+  category       String?
+  status         String   @default("open")
+  priority       String   @default("normal")
+  assignedToId   String?  @db.Uuid
+  assignedAt     DateTime?
+  resolvedAt     DateTime?
+  resolvedById   String?  @db.Uuid
+  resolutionNotes String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user           User      @relation("TicketOwner", fields: [userId], references: [id])
+  assignedTo     AdminUser? @relation("TicketAssignee", fields: [assignedToId], references: [id])
+  resolvedBy     AdminUser? @relation("TicketResolver", fields: [resolvedById], references: [id])
+  messages       TicketMessage[]
+}
+
+model TicketMessage {
+  id          String   @id @default(uuid()) @db.Uuid
+  ticketId    String   @db.Uuid
+  senderId    String?  @db.Uuid
+  isStaff     Boolean  @default(false)
+  message     String
+  attachments String[]
+  createdAt   DateTime @default(now())
+
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id])
+  sender      User?         @relation(fields: [senderId], references: [id])
+}

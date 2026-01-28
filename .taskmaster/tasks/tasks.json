@@ -1,0 +1,1295 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Set Up Node.js Backend",
+        "description": "Initialize a Node.js backend using Express.js and TypeScript.",
+        "details": "Create a new Node.js project, install Express.js, TypeScript, and necessary middleware. Set up a basic server that listens on a specified port.",
+        "testStrategy": "Ensure the server starts without errors and responds to a test GET request.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize Node.js Project",
+            "description": "Create a new Node.js project using npm.",
+            "dependencies": [],
+            "details": "Run 'npm init -y' to create a package.json file.",
+            "status": "pending",
+            "testStrategy": "Verify package.json is created.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Install Express.js and TypeScript",
+            "description": "Add Express.js and TypeScript to the project.",
+            "dependencies": [
+              1
+            ],
+            "details": "Run 'npm install express typescript @types/express' to add necessary packages.",
+            "status": "pending",
+            "testStrategy": "Check node_modules for installed packages.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Configure TypeScript",
+            "description": "Set up TypeScript configuration for the project.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create a tsconfig.json file with compiler options for TypeScript.",
+            "status": "pending",
+            "testStrategy": "Ensure TypeScript compiles without errors.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Set Up Basic Express Server",
+            "description": "Create a basic Express server that listens on a specified port.",
+            "dependencies": [
+              3
+            ],
+            "details": "Write a server.ts file to set up an Express server and listen on port 3000.",
+            "status": "pending",
+            "testStrategy": "Start the server and ensure it listens on port 3000.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Install and Configure Middleware",
+            "description": "Add necessary middleware to the Express server.",
+            "dependencies": [
+              4
+            ],
+            "details": "Install middleware like body-parser and set it up in the server.ts file.",
+            "status": "pending",
+            "testStrategy": "Test server with a GET request to ensure middleware works.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T17:50:39.819Z"
+      },
+      {
+        "id": "2",
+        "title": "Implement User Authentication",
+        "description": "Create user registration and login endpoints with JWT authentication.",
+        "details": "Develop endpoints for user registration and login. Use bcrypt for password hashing and JWT for token generation. Validate user input and handle errors appropriately.",
+        "testStrategy": "Test registration with valid and invalid data, and ensure JWT tokens are generated correctly.",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set Up Project Environment",
+            "description": "Initialize the project environment and install necessary packages.",
+            "dependencies": [],
+            "details": "Create a new project directory and set up a Node.js environment. Install Express, bcrypt, and JWT libraries.",
+            "status": "pending",
+            "testStrategy": "Verify package installation and environment setup.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Develop User Registration Endpoint",
+            "description": "Create an endpoint for user registration with input validation.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement a POST endpoint for user registration. Use bcrypt to hash passwords and validate user input.",
+            "status": "pending",
+            "testStrategy": "Test registration with valid and invalid data.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Develop User Login Endpoint",
+            "description": "Create an endpoint for user login and JWT token generation.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement a POST endpoint for user login. Validate credentials and generate a JWT token upon successful login.",
+            "status": "pending",
+            "testStrategy": "Test login with correct and incorrect credentials.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implement JWT Middleware",
+            "description": "Create middleware to verify JWT tokens for protected routes.",
+            "dependencies": [
+              3
+            ],
+            "details": "Develop middleware to decode and verify JWT tokens, ensuring secure access to protected endpoints.",
+            "status": "pending",
+            "testStrategy": "Test middleware with valid and invalid tokens.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Error Handling and Input Validation",
+            "description": "Implement comprehensive error handling and input validation for authentication endpoints.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Ensure all endpoints handle errors gracefully and validate inputs thoroughly. Return appropriate error messages.",
+            "status": "pending",
+            "testStrategy": "Test error responses for various invalid inputs and scenarios.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T17:56:33.254Z"
+      },
+      {
+        "id": "3",
+        "title": "Set Up PostgreSQL Database",
+        "description": "Configure PostgreSQL database for user and test data storage.",
+        "details": "Install PostgreSQL and set up a database schema using Prisma ORM. Create tables for users, questions, and test attempts as specified in the schema.",
+        "testStrategy": "Run migrations and verify that tables are created correctly.",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Install PostgreSQL",
+            "description": "Install PostgreSQL on the server to prepare for database setup.",
+            "dependencies": [],
+            "details": "Download and install the latest version of PostgreSQL on the server. Ensure that the service is running and accessible.\n<info added on 2026-01-21T17:57:15.555Z>\nUser must provide a local or hosted PostgreSQL database. Configure the DATABASE_URL in the backend/.env file to proceed with migrations.\n</info added on 2026-01-21T17:57:15.555Z>",
+            "status": "blocked",
+            "testStrategy": "Verify installation by connecting to the PostgreSQL server.",
+            "parentId": "undefined",
+            "updatedAt": "2026-01-21T17:57:00.977Z"
+          },
+          {
+            "id": 2,
+            "title": "Initialize Prisma ORM",
+            "description": "Set up Prisma ORM for database schema management.",
+            "dependencies": [
+              1
+            ],
+            "details": "Install Prisma CLI and initialize it in the project. Configure the database connection in the Prisma schema file.",
+            "status": "pending",
+            "testStrategy": "Run Prisma introspect to ensure connection is successful.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Define Database Schema",
+            "description": "Create a schema for users, questions, and test attempts using Prisma.",
+            "dependencies": [
+              2
+            ],
+            "details": "Define models in the Prisma schema file for users, questions, and test attempts. Include necessary fields and relationships.",
+            "status": "pending",
+            "testStrategy": "Validate the schema using Prisma's validation tools.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Run Database Migrations",
+            "description": "Execute migrations to create tables in the PostgreSQL database.",
+            "dependencies": [
+              3
+            ],
+            "details": "Use Prisma migrate to apply the schema changes to the database. Ensure tables are created as per the defined schema.",
+            "status": "pending",
+            "testStrategy": "Check the database to confirm that tables are created correctly.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Verify Database Setup",
+            "description": "Ensure the database is correctly set up and accessible.",
+            "dependencies": [
+              4
+            ],
+            "details": "Test database connections and perform basic CRUD operations to verify setup.",
+            "status": "pending",
+            "testStrategy": "Perform CRUD operations on each table to ensure functionality.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T23:22:31.581Z"
+      },
+      {
+        "id": "4",
+        "title": "Create User Profile Management",
+        "description": "Implement endpoints for user profile retrieval and updates.",
+        "details": "Develop GET and PUT endpoints for user profiles. Ensure that users can retrieve and update their profile information securely.",
+        "testStrategy": "Test profile retrieval and updates with valid and invalid data.",
+        "priority": "medium",
+        "dependencies": [
+          "2",
+          "3"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design User Profile Schema",
+            "description": "Create a schema for user profiles in the database.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Define fields such as name, email, and profile picture URL. Ensure compatibility with existing authentication data.",
+            "status": "pending",
+            "testStrategy": "Verify schema creation and field types.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Develop GET Endpoint for Profile Retrieval",
+            "description": "Implement the GET endpoint to retrieve user profiles.",
+            "dependencies": [
+              1
+            ],
+            "details": "Use Express.js to create a GET route that fetches user data based on the authenticated user ID.",
+            "status": "pending",
+            "testStrategy": "Test retrieval with valid and invalid user IDs.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Develop PUT Endpoint for Profile Updates",
+            "description": "Implement the PUT endpoint to update user profiles.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a PUT route to update user data. Validate input and ensure only authorized users can update their profiles.",
+            "status": "pending",
+            "testStrategy": "Test updates with valid and invalid data.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implement Security Measures",
+            "description": "Ensure secure access to profile endpoints.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Implement middleware for authentication and authorization. Use JWT to verify user identity.",
+            "status": "pending",
+            "testStrategy": "Test access control with valid and invalid tokens.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Conduct Endpoint Testing",
+            "description": "Perform comprehensive testing of profile endpoints.",
+            "dependencies": [
+              4
+            ],
+            "details": "Test both GET and PUT endpoints with various scenarios, including edge cases.",
+            "status": "pending",
+            "testStrategy": "Use automated tests to verify endpoint functionality and security.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:10:50.237Z"
+      },
+      {
+        "id": "5",
+        "title": "Integrate OpenAI API for Evaluation",
+        "description": "Set up integration with OpenAI API for writing and speaking evaluations.",
+        "details": "Create services to handle requests to the OpenAI API for evaluating writing and speaking tasks. Ensure proper error handling and response parsing.",
+        "testStrategy": "Test the evaluation endpoints with sample data and verify the responses.",
+        "priority": "high",
+        "dependencies": [
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Research OpenAI API Documentation",
+            "description": "Review the OpenAI API documentation to understand available endpoints and authentication methods.",
+            "dependencies": [],
+            "details": "Visit the OpenAI API documentation page and read about the endpoints, authentication, and usage limits.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Set Up API Authentication",
+            "description": "Implement authentication for accessing the OpenAI API.",
+            "dependencies": [
+              1
+            ],
+            "details": "Use API keys to authenticate requests. Store keys securely in environment variables.",
+            "status": "pending",
+            "testStrategy": "Verify authentication by making a test request to the API.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Develop Writing Evaluation Service",
+            "description": "Create a service to handle writing evaluation requests to the OpenAI API.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement a service that formats and sends writing evaluation requests. Handle responses and errors appropriately.",
+            "status": "pending",
+            "testStrategy": "Test the service with sample writing data and check for correct response parsing.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Develop Speaking Evaluation Service",
+            "description": "Create a service to handle speaking evaluation requests to the OpenAI API.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement a service that formats and sends speaking evaluation requests. Handle responses and errors appropriately.",
+            "status": "pending",
+            "testStrategy": "Test the service with sample speaking data and check for correct response parsing.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Integrate Error Handling and Logging",
+            "description": "Ensure robust error handling and logging for API requests.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Implement error handling for failed requests and log errors for debugging purposes.",
+            "status": "pending",
+            "testStrategy": "Simulate errors and verify that they are logged correctly.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:04:12.417Z"
+      },
+      {
+        "id": "6",
+        "title": "Implement Payment Processing with Stripe",
+        "description": "Set up Stripe for handling payments and subscriptions.",
+        "details": "Integrate Stripe API for payment processing. Create endpoints for creating checkout sessions and handling webhooks for subscription events.",
+        "testStrategy": "Test payment flows in test mode and ensure that subscriptions are created correctly.",
+        "priority": "high",
+        "dependencies": [
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set Up Stripe API Keys",
+            "description": "Configure the Stripe API keys in the application.",
+            "dependencies": [],
+            "details": "Obtain the Stripe API keys from the Stripe dashboard and configure them in the application settings.",
+            "status": "pending",
+            "testStrategy": "Verify API keys are correctly set by checking connection to Stripe.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Create Checkout Session Endpoint",
+            "description": "Develop an endpoint to create Stripe checkout sessions.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement a backend endpoint that uses Stripe's API to create checkout sessions for payments.",
+            "status": "pending",
+            "testStrategy": "Test endpoint by creating a session and verifying response.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Webhook for Subscription Events",
+            "description": "Set up a webhook to handle Stripe subscription events.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create a webhook endpoint to listen for subscription events from Stripe and update the database accordingly.",
+            "status": "pending",
+            "testStrategy": "Simulate subscription events in test mode and verify database updates.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Develop Subscription Management Logic",
+            "description": "Implement logic to manage user subscriptions based on Stripe events.",
+            "dependencies": [
+              3
+            ],
+            "details": "Write backend logic to handle subscription creation, updates, and cancellations based on webhook data.",
+            "status": "pending",
+            "testStrategy": "Test subscription lifecycle events and ensure correct handling.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Payment and Subscription Flows",
+            "description": "Conduct end-to-end testing of payment and subscription processes.",
+            "dependencies": [
+              4
+            ],
+            "details": "Perform comprehensive testing of payment flows and subscription handling in Stripe's test mode.",
+            "status": "pending",
+            "testStrategy": "Use Stripe's test cards to simulate payments and verify all flows.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:04:12.856Z"
+      },
+      {
+        "id": "7",
+        "title": "Set Up File Storage with AWS S3",
+        "description": "Implement file storage for user-uploaded audio files using AWS S3.",
+        "details": "Configure AWS S3 for file storage. Create services to handle file uploads and retrievals.",
+        "testStrategy": "Test file uploads and ensure files are accessible via generated URLs.",
+        "priority": "medium",
+        "dependencies": [
+          "3"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Configure AWS S3 Bucket",
+            "description": "Set up an AWS S3 bucket for storing audio files.",
+            "dependencies": [],
+            "details": "Create an S3 bucket with appropriate permissions and settings for storing user-uploaded audio files.",
+            "status": "pending",
+            "testStrategy": "Verify bucket creation and access permissions.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement File Upload Service",
+            "description": "Develop a service to handle file uploads to S3.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a backend service that allows users to upload audio files to the configured S3 bucket.",
+            "status": "pending",
+            "testStrategy": "Test file uploads with various file sizes and types.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement File Retrieval Service",
+            "description": "Develop a service to retrieve files from S3.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a backend service that retrieves files from S3 and provides access URLs to users.",
+            "status": "pending",
+            "testStrategy": "Test file retrieval and URL generation for different files.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Set Up Access Permissions",
+            "description": "Configure S3 bucket policies for secure access.",
+            "dependencies": [
+              1
+            ],
+            "details": "Define and apply bucket policies to ensure secure access to stored files, allowing only authorized users.",
+            "status": "pending",
+            "testStrategy": "Verify access permissions by attempting unauthorized access.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Integrate with Application",
+            "description": "Integrate S3 services with the main application.",
+            "dependencies": [
+              2,
+              3,
+              4
+            ],
+            "details": "Ensure the application can interact with the S3 services for uploading and retrieving files seamlessly.",
+            "status": "pending",
+            "testStrategy": "Test end-to-end file upload and retrieval within the application.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:04:13.291Z"
+      },
+      {
+        "id": "8",
+        "title": "Create Test Attempt System",
+        "description": "Implement endpoints for starting and submitting test attempts.",
+        "details": "Develop endpoints to start a test attempt, save responses, and submit the test for evaluation. Track user progress throughout the test.",
+        "testStrategy": "Test the entire flow from starting a test to submitting responses.",
+        "priority": "high",
+        "dependencies": [
+          "3"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design API Endpoints for Test Attempts",
+            "description": "Define the API endpoints for starting and submitting test attempts.",
+            "dependencies": [],
+            "details": "Create a detailed design for the API endpoints, including request and response formats.",
+            "status": "pending",
+            "testStrategy": "Review the design with the team to ensure completeness.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement Start Test Attempt Endpoint",
+            "description": "Develop the endpoint to initiate a test attempt.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a POST endpoint to start a test attempt, initializing necessary data structures.",
+            "status": "pending",
+            "testStrategy": "Test endpoint with valid and invalid inputs to ensure proper initialization.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Save Response Endpoint",
+            "description": "Develop the endpoint to save user responses during a test attempt.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create a PUT endpoint to save user responses, ensuring data is stored correctly.",
+            "status": "pending",
+            "testStrategy": "Test response saving with various data to ensure accuracy and reliability.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implement Submit Test Attempt Endpoint",
+            "description": "Develop the endpoint to submit a completed test attempt for evaluation.",
+            "dependencies": [
+              3
+            ],
+            "details": "Create a POST endpoint to submit the test, triggering evaluation logic.",
+            "status": "pending",
+            "testStrategy": "Test submission process, ensuring evaluation is triggered and results are stored.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Track User Progress During Test",
+            "description": "Implement functionality to track user progress throughout the test attempt.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Develop logic to track and update user progress as they answer questions.",
+            "status": "pending",
+            "testStrategy": "Test progress tracking with various user scenarios to ensure accuracy.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:04:13.829Z"
+      },
+      {
+        "id": "9",
+        "title": "Implement User Progress Tracking",
+        "description": "Create a system to track user progress and statistics.",
+        "details": "Develop endpoints to retrieve user statistics and progress data. Store and calculate metrics based on test attempts and user activity.",
+        "testStrategy": "Test progress retrieval with various user scenarios.",
+        "priority": "medium",
+        "dependencies": [
+          "4",
+          "8"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Database Schema for Progress Tracking",
+            "description": "Create a database schema to store user progress and statistics.",
+            "dependencies": [
+              4,
+              8
+            ],
+            "details": "Define tables and relationships for storing user progress data, including test attempts and activity logs.",
+            "status": "pending",
+            "testStrategy": "Verify schema with sample data.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Develop API Endpoint for Progress Retrieval",
+            "description": "Create an API endpoint to retrieve user progress data.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement a GET endpoint to fetch user progress based on user ID, ensuring data is accurate and up-to-date.",
+            "status": "pending",
+            "testStrategy": "Test endpoint with various user scenarios.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Data Calculation Logic",
+            "description": "Develop logic to calculate user statistics from raw data.",
+            "dependencies": [
+              1
+            ],
+            "details": "Write functions to compute metrics such as completion rates and average scores from stored data.",
+            "status": "pending",
+            "testStrategy": "Validate calculations with test data.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Create API Endpoint for Statistics Retrieval",
+            "description": "Develop an endpoint to provide user statistics.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Implement a GET endpoint to return calculated statistics for a user, ensuring efficient data processing.",
+            "status": "pending",
+            "testStrategy": "Test statistics retrieval with different user profiles.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Integrate Progress Tracking with User Activity",
+            "description": "Link progress tracking with user activity events.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Ensure that user activity updates the progress tracking system in real-time or near real-time.",
+            "status": "pending",
+            "testStrategy": "Simulate user activity and verify progress updates.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:04:14.299Z"
+      },
+      {
+        "id": "10",
+        "title": "Set Up Email Notifications",
+        "description": "Integrate an email service for sending notifications and confirmations.",
+        "details": "Set up SendGrid or AWS SES for sending emails. Create services to handle email notifications for user actions like registration and password resets.",
+        "testStrategy": "Test email sending functionality with various scenarios.",
+        "priority": "medium",
+        "dependencies": [
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Choose Email Service Provider",
+            "description": "Select between SendGrid and AWS SES for email notifications.",
+            "dependencies": [],
+            "details": "Evaluate the features and pricing of SendGrid and AWS SES to determine the best fit for the project requirements.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Set Up Email Service",
+            "description": "Configure the chosen email service provider.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create an account with the chosen provider and set up the necessary configurations such as API keys and domains.",
+            "status": "pending",
+            "testStrategy": "Send a test email to verify configuration.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Develop Email Notification Service",
+            "description": "Create a service to handle email notifications for user actions.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement a service that can send emails for actions like user registration and password resets using the configured email provider.",
+            "status": "pending",
+            "testStrategy": "Test sending emails for each user action scenario.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Integrate Email Service with Application",
+            "description": "Connect the email notification service to the main application.",
+            "dependencies": [
+              3
+            ],
+            "details": "Ensure that the application triggers the email service for relevant user actions and handles any errors gracefully.",
+            "status": "pending",
+            "testStrategy": "Simulate user actions and verify email notifications are sent.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Implement Error Handling and Logging",
+            "description": "Add error handling and logging for email notifications.",
+            "dependencies": [
+              4
+            ],
+            "details": "Ensure that any failures in sending emails are logged and handled appropriately to avoid application crashes.",
+            "status": "pending",
+            "testStrategy": "Test error scenarios and verify logs are generated correctly.",
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-01-21T18:04:14.725Z"
+      },
+      {
+        "id": "11",
+        "title": "Set Up Node.js Backend",
+        "description": "Initialize a Node.js project for the backend using Express.",
+        "details": "Create a new directory for the backend, run 'npm init -y' to initialize a package.json file, and install Express.js.",
+        "testStrategy": "Verify that the server starts without errors and responds to a simple GET request.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:38.636Z"
+      },
+      {
+        "id": "12",
+        "title": "Configure PostgreSQL Database",
+        "description": "Set up PostgreSQL database for user data and application content.",
+        "details": "Create a PostgreSQL database instance on Supabase or Railway, and configure the connection string in the .env file.",
+        "testStrategy": "Connect to the database and run a simple query to ensure connectivity.",
+        "priority": "high",
+        "dependencies": [
+          "11"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:39.694Z"
+      },
+      {
+        "id": "13",
+        "title": "Implement User Registration Endpoint",
+        "description": "Create an API endpoint for user registration.",
+        "details": "Define a POST endpoint '/api/auth/register' that accepts email, password, and full name. Validate inputs and store user data in the database.",
+        "testStrategy": "Test the endpoint with valid and invalid data to ensure proper validation and error handling.",
+        "priority": "high",
+        "dependencies": [
+          "12"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:40.744Z"
+      },
+      {
+        "id": "14",
+        "title": "Implement User Login Endpoint",
+        "description": "Create an API endpoint for user login.",
+        "details": "Define a POST endpoint '/api/auth/login' that verifies user credentials and returns a JWT token.",
+        "testStrategy": "Test the endpoint with valid and invalid credentials to ensure correct authentication.",
+        "priority": "high",
+        "dependencies": [
+          "13"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:41.724Z"
+      },
+      {
+        "id": "15",
+        "title": "Set Up JWT Authentication",
+        "description": "Implement JWT authentication for secure API access.",
+        "details": "Create middleware to verify JWT tokens for protected routes.",
+        "testStrategy": "Test protected routes to ensure they require a valid token.",
+        "priority": "high",
+        "dependencies": [
+          "14"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:42.692Z"
+      },
+      {
+        "id": "16",
+        "title": "Create Email Verification System",
+        "description": "Implement email verification for new users.",
+        "details": "Generate a verification token upon registration and send a verification email using SendGrid.",
+        "testStrategy": "Check that the email is sent and the verification link works.",
+        "priority": "high",
+        "dependencies": [
+          "13"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:43.758Z"
+      },
+      {
+        "id": "17",
+        "title": "Implement Password Reset Functionality",
+        "description": "Create endpoints for password reset requests and updates.",
+        "details": "Define endpoints for requesting a password reset and updating the password using a token.",
+        "testStrategy": "Test the password reset flow to ensure it works as expected.",
+        "priority": "high",
+        "dependencies": [
+          "14"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:44.924Z"
+      },
+      {
+        "id": "18",
+        "title": "Set Up OpenAI API Integration",
+        "description": "Integrate OpenAI API for AI evaluations.",
+        "details": "Create a service to handle requests to OpenAI for writing and speaking evaluations.",
+        "testStrategy": "Test the integration with sample data to ensure responses are received correctly.",
+        "priority": "high",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:46.428Z"
+      },
+      {
+        "id": "19",
+        "title": "Implement Stripe Payment Integration",
+        "description": "Set up Stripe for payment processing.",
+        "details": "Create endpoints for creating checkout sessions and handling webhooks from Stripe.",
+        "testStrategy": "Test the payment flow in test mode to ensure transactions are processed correctly.",
+        "priority": "high",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:47.540Z"
+      },
+      {
+        "id": "20",
+        "title": "Create User Profile Management Endpoints",
+        "description": "Implement endpoints for retrieving and updating user profiles.",
+        "details": "Define GET and PUT endpoints for user profiles to manage user data.",
+        "testStrategy": "Test the endpoints to ensure they return and update user data correctly.",
+        "priority": "medium",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:48.516Z"
+      },
+      {
+        "id": "21",
+        "title": "Implement Test Attempt System",
+        "description": "Create a system to track user test attempts.",
+        "details": "Define endpoints for starting and saving test attempts, including user responses.",
+        "testStrategy": "Test the endpoints to ensure they correctly track test attempts and responses.",
+        "priority": "medium",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:49.623Z"
+      },
+      {
+        "id": "22",
+        "title": "Create Mock Exam Management Endpoints",
+        "description": "Implement endpoints for managing mock exams.",
+        "details": "Define CRUD endpoints for mock exams, including retrieving available exams.",
+        "testStrategy": "Test the endpoints to ensure they function correctly for all CRUD operations.",
+        "priority": "medium",
+        "dependencies": [
+          "21"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:26:53.095Z"
+      },
+      {
+        "id": "23",
+        "title": "Implement AI Evaluation for Writing",
+        "description": "Create an endpoint for evaluating writing responses using OpenAI.",
+        "details": "Define a POST endpoint that accepts writing responses and returns evaluation results.",
+        "testStrategy": "Test the endpoint with various writing samples to ensure accurate evaluations.",
+        "priority": "high",
+        "dependencies": [
+          "18"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:50.763Z"
+      },
+      {
+        "id": "24",
+        "title": "Implement AI Evaluation for Speaking",
+        "description": "Create an endpoint for evaluating speaking responses using OpenAI.",
+        "details": "Define a POST endpoint that accepts audio recordings and returns evaluation results.",
+        "testStrategy": "Test the endpoint with various audio samples to ensure accurate evaluations.",
+        "priority": "high",
+        "dependencies": [
+          "18"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:51.673Z"
+      },
+      {
+        "id": "25",
+        "title": "Set Up File Storage with AWS S3",
+        "description": "Implement file storage for user-uploaded audio files.",
+        "details": "Configure AWS S3 for storing audio files and implement upload functionality.",
+        "testStrategy": "Test file uploads and retrieval to ensure they work correctly.",
+        "priority": "medium",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:52.790Z"
+      },
+      {
+        "id": "26",
+        "title": "Create User Progress Tracking System",
+        "description": "Implement a system to track user progress and study plans.",
+        "details": "Define endpoints for managing user study plans and tracking progress.",
+        "testStrategy": "Test the endpoints to ensure they correctly track and update user progress.",
+        "priority": "medium",
+        "dependencies": [
+          "20"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:24:54.245Z"
+      },
+      {
+        "id": "27",
+        "title": "Implement Community Features",
+        "description": "Create endpoints for community interactions such as posts and comments.",
+        "details": "Define CRUD endpoints for community posts and comments.",
+        "testStrategy": "Test the endpoints to ensure they function correctly for all CRUD operations.",
+        "priority": "medium",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:28:33.639Z"
+      },
+      {
+        "id": "28",
+        "title": "Create Admin Panel Endpoints",
+        "description": "Implement endpoints for admin functionalities.",
+        "details": "Define endpoints for managing users, analytics, and content.",
+        "testStrategy": "Test the endpoints to ensure they function correctly for all admin operations.",
+        "priority": "medium",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:30:06.291Z"
+      },
+      {
+        "id": "29",
+        "title": "Implement Error Handling and Logging",
+        "description": "Set up error handling and logging for the backend.",
+        "details": "Implement middleware for error handling and logging important events.",
+        "testStrategy": "Test the error handling to ensure it captures and logs errors correctly.",
+        "priority": "medium",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:30:47.381Z"
+      },
+      {
+        "id": "30",
+        "title": "Deploy Backend to Production",
+        "description": "Deploy the backend application to a cloud provider.",
+        "details": "Use Railway or Render to deploy the backend and ensure it is accessible.",
+        "testStrategy": "Verify that the deployed application is running and accessible via the API.",
+        "priority": "high",
+        "dependencies": [
+          "15"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-01-21T23:31:46.729Z"
+      },
+      {
+        "id": 31,
+        "title": "Set Up Node.js Backend",
+        "description": "Initialize a Node.js backend using Express.js for the LinguaAI Hub project.",
+        "details": "Create a new directory for the backend, initialize npm, and install Express.js. Use Node.js 20 LTS and TypeScript 5.0+.",
+        "testStrategy": "Verify that the server starts without errors and responds to a simple GET request.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 32,
+        "title": "Configure PostgreSQL Database",
+        "description": "Set up a PostgreSQL database for the application to store user data, test results, and other necessary information.",
+        "details": "Use PostgreSQL 15+ and Prisma ORM for database management. Create a database schema based on the provided specifications.",
+        "testStrategy": "Connect to the database and run a simple query to ensure the connection is successful.",
+        "priority": "high",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 33,
+        "title": "Implement User Authentication",
+        "description": "Create user registration, login, and email verification endpoints.",
+        "details": "Implement JWT authentication using bcrypt for password hashing. Create endpoints for registration, login, and email verification.",
+        "testStrategy": "Test each endpoint with valid and invalid data to ensure proper authentication flow.",
+        "priority": "high",
+        "dependencies": [
+          31,
+          32
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 34,
+        "title": "Set Up Email Service",
+        "description": "Integrate SendGrid for sending verification and password reset emails.",
+        "details": "Configure SendGrid API for email services. Create functions to send verification and password reset emails.",
+        "testStrategy": "Send a test email to verify that the integration works correctly.",
+        "priority": "high",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 35,
+        "title": "Create User Profile Management",
+        "description": "Develop endpoints for managing user profiles, including fetching and updating user information.",
+        "details": "Create endpoints to get and update user profiles, ensuring that only authenticated users can access these endpoints.",
+        "testStrategy": "Test the profile endpoints with valid and invalid tokens to ensure security.",
+        "priority": "medium",
+        "dependencies": [
+          33
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 36,
+        "title": "Implement Test Attempt System",
+        "description": "Create a system for users to start and track their test attempts.",
+        "details": "Develop endpoints to start a test attempt, save progress, and submit answers. Use UUIDs for unique identifiers.",
+        "testStrategy": "Simulate a test attempt and verify that progress is saved correctly.",
+        "priority": "medium",
+        "dependencies": [
+          33
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 37,
+        "title": "Integrate OpenAI for AI Evaluation",
+        "description": "Set up OpenAI API for evaluating writing and speaking tasks.",
+        "details": "Implement functions to call OpenAI's evaluation endpoints for writing and speaking tasks, ensuring proper error handling.",
+        "testStrategy": "Test the AI evaluation with sample inputs and verify the response structure.",
+        "priority": "high",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 38,
+        "title": "Create Payment Processing System",
+        "description": "Integrate Stripe for handling payments and subscriptions.",
+        "details": "Set up Stripe API for creating checkout sessions and managing subscriptions. Ensure secure handling of payment data.",
+        "testStrategy": "Test the payment flow in test mode to ensure that transactions are processed correctly.",
+        "priority": "high",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 39,
+        "title": "Implement AI Feedback System",
+        "description": "Develop a system to provide detailed feedback based on AI evaluations.",
+        "details": "Create a feedback structure that includes strengths, weaknesses, and improvement suggestions based on AI evaluations.",
+        "testStrategy": "Verify that feedback is generated correctly based on AI evaluation results.",
+        "priority": "medium",
+        "dependencies": [
+          37
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 40,
+        "title": "Set Up File Storage for Audio",
+        "description": "Integrate AWS S3 for storing audio recordings from speaking tasks.",
+        "details": "Configure AWS S3 for file storage and implement functions to upload and retrieve audio files.",
+        "testStrategy": "Upload a test audio file and verify that it can be retrieved successfully.",
+        "priority": "medium",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 41,
+        "title": "Create Mock Exam System",
+        "description": "Develop a system for creating and managing mock exams.",
+        "details": "Implement endpoints for creating, retrieving, and managing mock exams, including question selection and scoring.",
+        "testStrategy": "Create a mock exam and verify that it can be taken and scored correctly.",
+        "priority": "medium",
+        "dependencies": [
+          36
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 42,
+        "title": "Implement User Progress Tracking",
+        "description": "Create a system to track user progress and performance over time.",
+        "details": "Develop endpoints to save and retrieve user progress data, including test scores and study hours.",
+        "testStrategy": "Simulate user progress and verify that data is saved and retrieved correctly.",
+        "priority": "medium",
+        "dependencies": [
+          35
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 43,
+        "title": "Create Admin Panel APIs",
+        "description": "Develop APIs for admin functionalities, including user management and content moderation.",
+        "details": "Implement endpoints for admin users to manage users, view analytics, and moderate content.",
+        "testStrategy": "Test admin endpoints with valid and invalid credentials to ensure security.",
+        "priority": "medium",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 44,
+        "title": "Implement Community Features",
+        "description": "Develop features for user interaction, including posts and comments.",
+        "details": "Create endpoints for users to create, view, and interact with community posts and comments.",
+        "testStrategy": "Simulate community interactions and verify that they are stored and retrieved correctly.",
+        "priority": "medium",
+        "dependencies": [
+          35
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 45,
+        "title": "Set Up Analytics Tracking",
+        "description": "Implement analytics tracking for user engagement and performance metrics.",
+        "details": "Integrate analytics tools to track user behavior and performance metrics across the platform.",
+        "testStrategy": "Verify that analytics data is collected and reported correctly.",
+        "priority": "medium",
+        "dependencies": [
+          31
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 46,
+        "title": "Conduct Comprehensive Testing",
+        "description": "Perform thorough testing of all features and functionalities before launch.",
+        "details": "Conduct unit tests, integration tests, and user acceptance testing to ensure all features work as intended.",
+        "testStrategy": "Document all test results and fix any identified issues.",
+        "priority": "high",
+        "dependencies": [
+          33,
+          36,
+          39
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 47,
+        "title": "Prepare for Production Launch",
+        "description": "Finalize all features and prepare the application for production deployment.",
+        "details": "Ensure all features are complete, tested, and ready for deployment. Prepare documentation for users and developers.",
+        "testStrategy": "Verify that the application runs smoothly in a production environment.",
+        "priority": "high",
+        "dependencies": [
+          46
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 48,
+        "title": "Monitor Post-Launch Performance",
+        "description": "Set up monitoring tools to track application performance and user feedback after launch.",
+        "details": "Implement monitoring tools to track application performance, user engagement, and error reporting.",
+        "testStrategy": "Verify that monitoring tools are capturing relevant data and alerts.",
+        "priority": "medium",
+        "dependencies": [
+          47
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 49,
+        "title": "Gather User Feedback",
+        "description": "Collect feedback from users to identify areas for improvement after launch.",
+        "details": "Set up feedback mechanisms to gather user insights and suggestions for future enhancements.",
+        "testStrategy": "Analyze user feedback and prioritize improvements based on user needs.",
+        "priority": "medium",
+        "dependencies": [
+          48
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 50,
+        "title": "Plan Future Enhancements",
+        "description": "Develop a roadmap for future features and improvements based on user feedback and analytics.",
+        "details": "Create a plan for implementing new features and enhancements based on user feedback and performance metrics.",
+        "testStrategy": "Review and finalize the roadmap for future development.",
+        "priority": "medium",
+        "dependencies": [
+          49
+        ],
+        "status": "pending",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2026-01-22T00:33:11.981Z",
+      "updated": "2026-01-22T00:33:11.981Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
